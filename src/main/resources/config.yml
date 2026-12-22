@@ -1,0 +1,12 @@
+# Stage 1 settings. More files are added in later stages.
+server:
+  min-players: 2
+  max-players: 10
+world:
+  size: 128
+probe:
+  # Milliseconds of each 50 ms tick the block test may use
+  ms-per-tick: 20
+  # Chunks generated at the same time
+  parallel-chunks: 4
+  max-size: 256

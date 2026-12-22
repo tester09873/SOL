@@ -1,0 +1,19 @@
+name: StandOnLetter
+version: '0.1.0'
+main: me.sol.Main
+api-version: '26.3'
+commands:
+  sol:
+    description: Stand on the Letter commands
+    usage: /sol <info|reload|probe>
+permissions:
+  sol.player:
+    default: true
+  sol.moderator:
+    default: op
+    children:
+      sol.player: true
+  sol.admin:
+    default: op
+    children:
+      sol.moderator: true
