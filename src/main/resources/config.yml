@@ -7,6 +7,10 @@ server:
 world:
   # Steps of 32
   size: 96
+  # 0 = random every match
+  seed: 0
+game:
+  initial-gathering-time: 60
 lobby:
   # Set with /sol setlobby
   world: ''

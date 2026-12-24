@@ -1,18 +1,10 @@
-# Stand on the Letter (Stage 2)
+# Stand on the Letter (Stage 3)
 
-Lobby, join NPC, queue and countdown. Matches start in Stage 3.
+A match now creates a new world, places players, gives 60 seconds of gathering,
+returns everyone to the lobby and deletes the world. Letter rounds come in Stage 4.
 
-## Upgrade from Stage 1
-1. Replace the old JAR in `plugins/` with StandOnLetter-0.2.0.jar.
-2. In `plugins/StandOnLetter/config.yml`, set `world.size` to 96 (an existing file is not overwritten).
-3. Restart.
+Upgrade: replace the JAR in `plugins/` with StandOnLetter-0.3.0.jar and restart.
 
-## Set up the lobby (in game, as an operator)
-1. Stand at the spawn point and run `/sol setlobby`.
-2. Stand where the villager should be and run `/sol setnpc`.
+Inventories are cleared when a match starts and ends. Do not test with items you want to keep.
 
-The whole world containing the lobby is protected. Admins in creative mode can still build.
-
-## Commands
-join, leave, info (everyone); start, stop (sol.moderator);
-forcestart, setlobby, setnpc, reload, probe (sol.admin)
+`/sol forcestart` (after joining) tests alone. `/sol stop` ends the queue and match.

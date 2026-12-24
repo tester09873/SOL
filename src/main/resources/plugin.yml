@@ -1,5 +1,5 @@
 name: StandOnLetter
-version: '0.2.0'
+version: '0.3.0'
 main: me.sol.Main
 api-version: '26.3'
 commands:

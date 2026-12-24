@@ -2,6 +2,7 @@ package me.sol.command;
 
 import me.sol.Main;
 import me.sol.Messages;
+import me.sol.game.MatchManager;
 import me.sol.game.QueueManager;
 import me.sol.lobby.LobbyManager;
 import me.sol.lobby.NpcManager;
@@ -29,9 +30,11 @@ public final class SolCommand implements TabExecutor {
     private final LobbyManager lobby;
     private final NpcManager npc;
     private final HostProbe probe;
+    private final MatchManager match;
 
     public SolCommand(Main plugin, Messages messages, QueueManager queue, LobbyManager lobby,
-                      NpcManager npc, HostProbe probe) {
+                      NpcManager npc, HostProbe probe, MatchManager match) {
+        this.match = match;
         this.plugin = plugin;
         this.messages = messages;
         this.queue = queue;
@@ -71,7 +74,8 @@ public final class SolCommand implements TabExecutor {
             }
             case "stop" -> {
                 queue.stop();
-                sender.sendMessage("Queue closed.");
+                match.end();
+                sender.sendMessage("Queue and match stopped.");
             }
             case "setlobby" -> {
                 lobby.setSpawn(((Player) sender).getLocation());
@@ -96,7 +100,8 @@ public final class SolCommand implements TabExecutor {
                         return true;
                     }
                 }
-                probe.start(sender, size);
+                if (match.busy()) messages.send(sender, "match-busy");
+                else probe.start(sender, size);
             }
         }
         return true;

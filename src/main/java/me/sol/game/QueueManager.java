@@ -18,6 +18,7 @@ public final class QueueManager {
     private final Set<UUID> queue = new LinkedHashSet<>();
     private GameState state = GameState.WAITING;
     private BukkitTask timer;
+    private MatchManager match;
     private int seconds;
 
     public QueueManager(Main plugin, Messages messages) {
@@ -25,7 +26,9 @@ public final class QueueManager {
         this.messages = messages;
     }
 
-    public GameState state() { return state; }
+    public void setMatch(MatchManager match) { this.match = match; }
+
+    public GameState state() { return match.busy() ? match.state() : state; }
     public int size() { return queue.size(); }
     public boolean contains(Player player) { return queue.contains(player.getUniqueId()); }
     public int min() { return Math.max(1, plugin.getConfig().getInt("server.min-players", 2)); }
@@ -34,10 +37,10 @@ public final class QueueManager {
     public void join(Player player) {
         if (contains(player)) {
             messages.send(player, "already-queued");
+        } else if (match.busy()) {
+            messages.send(player, "match-busy");
         } else if (state == GameState.STARTING
                 && seconds <= plugin.getConfig().getInt("server.join-lock-seconds", 3)) {
-            messages.send(player, "queue-locked");
-        } else if (state != GameState.WAITING && state != GameState.STARTING) {
             messages.send(player, "queue-locked");
         } else if (queue.size() >= max()) {
             messages.send(player, "queue-full");
@@ -110,9 +113,9 @@ public final class QueueManager {
 
     private void finish() {
         stopTimer();
-        // Stage 3 replaces this with world generation
-        broadcast("match-ready", "count", size());
+        Set<UUID> players = new LinkedHashSet<>(queue);
         queue.clear();
+        match.begin(players);
     }
 
     private void stopTimer() {
