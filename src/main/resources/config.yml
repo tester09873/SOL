@@ -1,12 +1,21 @@
-# Stage 1 settings. More files are added in later stages.
 server:
   min-players: 2
   max-players: 10
+  queue-countdown: 20
+  # Nobody new can join in the last few seconds
+  join-lock-seconds: 3
 world:
-  size: 128
+  # Steps of 32
+  size: 96
+lobby:
+  # Set with /sol setlobby
+  world: ''
+  x: 0.0
+  y: 64.0
+  z: 0.0
+  yaw: 0.0
+  pitch: 0.0
 probe:
-  # Milliseconds of each 50 ms tick the block test may use
-  ms-per-tick: 20
-  # Chunks generated at the same time
+  ms-per-tick: 35
   parallel-chunks: 4
   max-size: 256

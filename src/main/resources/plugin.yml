@@ -1,11 +1,11 @@
 name: StandOnLetter
-version: '0.1.0'
+version: '0.2.0'
 main: me.sol.Main
 api-version: '26.3'
 commands:
   sol:
     description: Stand on the Letter commands
-    usage: /sol <info|reload|probe>
+    usage: /sol <join|leave|info|start|forcestart|stop|setlobby|setnpc|reload|probe>
 permissions:
   sol.player:
     default: true

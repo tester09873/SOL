@@ -1,21 +1,18 @@
-# Stand on the Letter (Stage 1)
+# Stand on the Letter (Stage 2)
 
-Foundation and host test only. There is no gameplay yet.
+Lobby, join NPC, queue and countdown. Matches start in Stage 3.
 
-## Build
-- On GitHub: push these files (including .github/workflows/build.yml), open Actions,
-  and download the StandOnLetter artifact. Unzip it to get the JAR.
-- On a PC with JDK 25 and Maven: `mvn clean package`. The JAR is in `target/`.
+## Upgrade from Stage 1
+1. Replace the old JAR in `plugins/` with StandOnLetter-0.2.0.jar.
+2. In `plugins/StandOnLetter/config.yml`, set `world.size` to 96 (an existing file is not overwritten).
+3. Restart.
 
-## Install
-Upload the JAR to the server's `plugins/` folder and restart.
+## Set up the lobby (in game, as an operator)
+1. Stand at the spawn point and run `/sol setlobby`.
+2. Stand where the villager should be and run `/sol setnpc`.
+
+The whole world containing the lobby is protected. Admins in creative mode can still build.
 
 ## Commands
-- `/sol info`
-- `/sol reload` (sol.admin)
-- `/sol probe [size]` (sol.admin). Creates a temporary world, removes and restores every
-  block in the area, then deletes the world. Run it with no players who matter online.
-  From the console, type it without the slash.
-
-## If the server crashes during a probe
-Delete any leftover folder whose name starts with `sol_probe_`.
+join, leave, info (everyone); start, stop (sol.moderator);
+forcestart, setlobby, setnpc, reload, probe (sol.admin)
